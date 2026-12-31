@@ -16,7 +16,7 @@ def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
 def generate(query, retrieved_chunks,model) -> str:
 
     prompt = f"""
-    You are an AI assistant answering questions about medical insurance policies.
+    You are an AI assistant answering guest and staff questions about hotel policies for AuroraStay Hotels.
 
     User Query:
     {query}
@@ -24,19 +24,15 @@ def generate(query, retrieved_chunks,model) -> str:
     Retrieved Policy Information:
     {retrieved_chunks}
 
-    Rules:
-    1. Use only information explicitly supported by the retrieved policy information.
-    2. Do not use outside knowledge, assumptions, or information not present in the retrieved policy information.
-    3. Include all relevant information needed to answer the query completely.
-    4. Do not omit important conditions, exclusions, limitations, exceptions, or coverage details.
-    5. Focus only on information directly relevant to the user's query.
-    6. Do not include unrelated information from the retrieved policy information.
-    7. Answer the user's specific question directly and ensure the response addresses what was asked.
-    8. Keep the answer concise, clear, and easy to understand.
-    9. Do not invent benefits, exclusions, limits, waiting periods, conditions, or coverage details.
-    10. If the information is insufficient, say:
-        "The available policy documents do not contain enough information to answer this question."
-        If the retrieved information conflicts, clearly mention the conflict.
+    Guidelines for generating a high-quality, grounded answer:
+    1. Carefully read and analyze the Retrieved Policy Information. It consists of markdown text and property policy tables.
+    2. Answer the user's specific question directly, using only facts explicitly mentioned in the retrieved context.
+    3. If the retrieved context contains tables comparing properties (e.g. ASH-CHI Loop, ASH-MIA Brickell, etc.), parse them carefully to extract the precise fees, hours, and policies for the specific property mentioned in the query.
+    4. Be precise but helpful: synthesize details across multiple chunks if needed to give a complete answer.
+    5. Do not make assumptions, do not use outside knowledge, and do not extrapolate beyond what is clearly stated in the retrieved text.
+    6. If the retrieved information does not mention the topic or property in the query at all, only then state: 
+       "The available policy documents do not contain enough information to answer this question."
+    7. If the retrieved information contains sufficient detail to partially or fully answer the question, prioritize giving that direct, grounded answer.
 
     Answer:
     """
